@@ -1,0 +1,95 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #111, #000 70%);
+  perspective: 1200px;
+}
+
+/* ===== CARD ===== */
+.card {
+  width: 520px;
+  height: 340px;
+  background: cyan;
+  border-radius: 20px;
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+
+  box-shadow:
+    0 0 30px rgba(0, 255, 255, 0.6),
+    0 0 80px rgba(143, 0, 255, 0.4);
+}
+
+/* ===== GLOW BORDER ===== */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 26px;
+  background: linear-gradient(
+    45deg,
+    #00fff0,
+    #ff00ff,
+    #ffee00,
+    #00fff0
+  );
+  z-index: -1;
+  filter: blur(18px);
+  animation: glow 6s linear infinite;
+}
+
+/* ===== HOVER 3D ===== */
+.card:hover {
+  transform: rotateX(12deg) rotateY(-12deg) scale(1.05);
+  box-shadow:
+    0 0 50px rgba(0, 255, 255, 0.9),
+    0 0 120px rgba(143, 0, 255, 0.8);
+}
+
+/* ===== TEXT ===== */
+h1 {
+  text-align: center;
+  font-size: 56px;
+  color: #000;
+  letter-spacing: 3px;
+  text-shadow:
+    0 0 10px cyan,
+    0 0 30px cyan;
+}
+
+h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-top: 12px;
+  font-weight: 300;
+  letter-spacing: 6px;
+  color: #111;
+  text-shadow:
+    0 0 8px #a855f7,
+    0 0 20px #a855f7;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes glow {
+  0% {
+    filter: blur(18px) hue-rotate(0deg);
+  }
+  100% {
+    filter: blur(18px) hue-rotate(360deg);
+  }
+}
